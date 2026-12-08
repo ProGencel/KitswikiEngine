@@ -7,10 +7,10 @@ import java.util.Base64;
 
 public class HmacSigner {
 
-    private static String HMAC_KEY_BASE64 = "usLugVL+S2VHjZWyKIX0nw==";
+    private String HMAC_KEY_BASE64 = "usLugVL+S2VHjZWyKIX0nw==";
     private static final int MIN_KEY_BYTES = 32;
 
-    public static String calculate(String data) throws Exception
+    public String calculate(String data) throws Exception
     {
         Mac mac = Mac.getInstance("HmacSHA256");
         byte[] keyBytes = Base64.getDecoder().decode(HMAC_KEY_BASE64);
@@ -21,13 +21,13 @@ public class HmacSigner {
         return Base64.getEncoder().encodeToString(hmacBytes);
     }
 
-    public static boolean verify(String data, String expectedHmac) throws Exception
+    public boolean verify(String data, String expectedHmac) throws Exception
     {
         String calcHmac = calculate(data);
         return calcHmac.equals(expectedHmac);
     }
 
-    public static void setHmacKeyBase64(String key)
+    public void setHmacKeyBase64(String key)
     {
         if(key == null || key.trim().isEmpty())
         {
